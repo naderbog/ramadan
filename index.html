@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هلّت عزايمه</title>
+<meta name="claude:search" content="صفحة تهنئة برمضان: يختار الزائر بطاقة من 24 تصميم، يكتب الاسم وينسّقه، ثم يحمّل الصورة. سماء ليلية بنفسجية ونجوم تتلألأ وعنوان ينكتب بحركة اليد. Ramadan greeting card maker.">
+<meta name="description" content="اختر بطاقة تهنئة برمضان، اكتب الاسم، وحمّل الصورة.">
+<meta name="theme-color" content="#02020f">
+<link rel="icon" href="assets/moon.webp">
+<link rel="stylesheet" href="style.css">
+<script src="settings.js"></script>
+<script src="layout.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1"><stop offset="0" stop-color="#7347ac"/><stop offset="1" stop-color="#ddb95e"/></linearGradient>
+    <symbol id="orn" viewBox="0 0 60 24"><path d="M0 11.2H46V12.8H0Z" fill="url(#g1)"/><path d="M48 0C48.8 8 52 11.2 60 12C52 12.800 48.800 16 48 24C47.200 16 44 12.800 36 12C44 11.200 47.200 8 48 0Z" fill="#c79f6c"/></symbol>
+  </defs>
+</svg>
+
+<div id="sky" aria-hidden="true"><div id="dust"></div><div id="stars"></div></div>
+
+<main>
+  <header class="hero">
+    <h1 id="title" aria-label="هلّت عزايمه">
+      <span class="halo"></span>
+      <img class="moon glow" src="assets/moon.webp" alt="">
+      <img class="moon" src="assets/moon.webp" alt="">
+      <img class="hallat ink" src="assets/hallat.webp" alt="">
+      <img class="azayimah glow" src="assets/azayimah.webp" alt="">
+      <img class="azayimah ink" src="assets/azayimah.webp" alt="">
+    </h1>
+    <p>ها نحـن نُقبل على شهر الخير، نحمد الله أن بلّغنا أيامه ونسأله أن يملأ لياليه بالسكينة والقبول ويتقبل أعمالنا</p>
+  </header>
+
+  <section aria-labelledby="pick">
+    <div class="bar" id="pickBar"><svg><use href="#orn"/></svg><h2 id="pick" class="pill">اختر التصميم المناسب</h2><svg><use href="#orn"/></svg></div>
+    <div id="flow" tabindex="0" role="group" aria-roledescription="معرض" aria-label="بطاقات التهنئة، تنقّل بالأسهم"></div>
+    <div class="nav">
+      <button id="prev" aria-label="التصميم السابق"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button id="next" aria-label="التصميم التالي"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <p id="live" class="sr" aria-live="polite"></p>
+  </section>
+
+  <hr>
+
+  <section id="editor" aria-label="تحرير البطاقة">
+    <div id="card">
+      <div class="ring soft"></div>
+      <div class="ring"></div>
+      <div class="face">
+        <img id="cardImg" alt="">
+        <canvas id="cv" aria-label="معاينة البطاقة، اسحب الاسم لتغيير مكانه"></canvas>
+      </div>
+    </div>
+    <div class="side">
+      <div class="name"><label for="name">اكتب<br>الاســـم</label><input id="name" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="................................................"></div>
+      <div class="tools">
+        <div id="tabs" role="group" aria-label="أدوات النص"></div>
+        <div id="groups"></div>
+        <button id="reset">إرجاع النص لوضعه الأصلي</button>
+      </div>
+      <div class="bar" id="saveBar"><svg><use href="#orn"/></svg><button id="save" class="pill">تحميل الصورة</button><svg><use href="#orn"/></svg></div>
+      <p id="msg" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img class="dua" src="assets/dua.svg" alt="لا تنسوني من دعواتكم">
+  <div class="logo"><img src="assets/logo.svg" alt=""><span><img src="assets/name.webp" width="1500" height="396" alt="نادر البقمي"></span></div>
+  <button id="social" class="social" aria-haspopup="dialog" aria-label="حسابات التواصل">
+    <span class="icons"><img src="assets/x.svg" alt=""><img src="assets/ig.svg" alt=""><img src="assets/snap.svg" alt=""></span>
+    <img class="handle" src="assets/handle.svg" alt="">
+  </button>
+</footer>
+
+<dialog id="hold" aria-labelledby="holdT">
+  <button id="holdX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="holdT">اضغط مطوّلاً على الصورة واحفظها</h2>
+  <img id="holdImg" alt="بطاقة التهنئة جاهزة للحفظ">
+</dialog>
+
+<dialog id="sheet" aria-labelledby="sheetT">
+  <button id="sheetX" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="sheetT">اختر المنصة</h2>
+  <img class="handle" src="assets/handle.svg" alt="xndoor">
+  <div class="apps">
+    <a href="https://www.snapchat.com/add/xndoor" target="_blank" rel="noopener"><span><img src="assets/snap.svg" alt=""></span>سناب شات</a>
+    <a href="https://www.instagram.com/xndoor" target="_blank" rel="noopener"><span><img src="assets/ig.svg" alt=""></span>إنستقرام</a>
+    <a href="https://x.com/xndoor" target="_blank" rel="noopener"><span><img src="assets/x.svg" alt=""></span>إكس</a>
+  </div>
+</dialog>
+
+<script src="assets/fonts.js"></script>
+<script src="assets/pen.js"></script>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+<script>
+{ // لوحة التحكم تتحمّل فقط إذا انتهى الرابط بـ #edit
+  let on = false;
+  const open = () => { if (!on && /^#edit(-phone)?$/.test(location.hash)) { on = true; const s = document.createElement('script'); s.src = 'panel.js'; document.body.append(s); } };
+  addEventListener('hashchange', open); open();
+}
+</script>
+</body>
+</html>
